@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pyre: burn the files you don’t need</title>
+<meta name="description" content="Pyre is a Mac app for getting rid of files the satisfying way. Stack them on the logs, hold to light them, and watch them burn. They land in the Trash, and you can bring them back.">
+<meta name="theme-color" content="#eceeee"><link rel="canonical" href="https://gemshi.com/FilePyre/"><link rel="icon" href="icon.png">
+<meta property="og:title" content="Pyre: burn the files you don’t need"><meta property="og:description" content="A Mac app for getting rid of files the satisfying way."><meta property="og:type" content="website"><meta property="og:url" content="https://gemshi.com/FilePyre/"><meta property="og:image" content="https://gemshi.com/FilePyre/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css"></head>
+<body class="home">
+<header class="top"><a class="mark" href="./"><img src="icon.png" alt="" width="34" height="34">Pyre</a><nav aria-label="Pages"><a href="help.html">Help</a><a href="privacy.html">Privacy</a></nav></header>
+<main id="page">
+  <section class="hero" data-fire="1">
+    <h1 class="unlit"><span>Burn the </span><span>files you </span><span>don’t need</span></h1>
+    <div class="lead unlit"><p>Pyre is a Mac app for getting rid of files the satisfying way. <span class="try">Try it on this page.</span></p><p class="ask">Hold anywhere to light it</p></div>
+    <div class="lit"><h2 class="after">Felt good, didn’t it?</h2><p class="lit" style="max-width: 36ch; margin-top: 22px">Pyre does that to old files on your Mac. Scroll down, there’s more to burn.</p></div>
+    <button class="back lit" type="button">Bring the page back</button>
+  </section>
+
+  <section class="part pile" data-fire="1">
+    <h2>Pile it up</h2>
+    <p class="unlit">Drag old files onto the logs. Take any of them back off. Nothing burns until you hold the button.</p>
+    <p class="lit">The fire’s still going. Pick a file to throw on it.</p>
+    <ul class="files" id="files"></ul>
+    <p class="said" id="said" role="status"></p>
+  </section>
+
+  <section class="part wide right" data-fire=".3">
+    <div class="words"><h2>Nothing to burn?</h2><p>Fuel Finder looks through the folders you choose and suggests what could go.</p>
+      <ul class="kinds"><li>Installers and zips</li><li>Old screenshots</li><li>Old downloads</li><li>Large, forgotten files</li><li>Exact copies, and one always stays</li></ul></div>
+    <img class="window" src="app/finder.avif" width="1800" height="1050" loading="lazy" alt="Fuel Finder in Pyre, with a list of old installers, unfinished downloads and screenshots, and their sizes." draggable="false">
+  </section>
+
+  <section class="part wide left" data-fire=".3">
+    <img class="window" src="app/restore.avif" width="1800" height="1050" loading="lazy" alt="Restored files rise from the fire in gold." draggable="false">
+    <div class="words"><h2>Changed your mind?</h2><p>Burned files go to the Trash. As long as they’re there, you can bring back one file or the whole last fire. They rise from the ashes and go back where they were.</p></div>
+  </section>
+
+  <section class="part woods" data-fire=".3">
+    <div class="words"><h2>Or burn it in the woods</h2><p>Pyre has a brick fireplace and a campfire under the stars. There’s a small one for your menu bar, too.</p></div>
+    <img class="window" src="app/woodland.avif" width="1800" height="1050" loading="lazy" alt="The Woodland campfire in Pyre, with files burning on the logs between tall trees at night." draggable="false">
+  </section>
+
+  <section class="part free" data-fire=".6">
+    <div><h2>Your first 3 fires are free</h2><p>You get the whole app, with both fires and Fuel Finder. After that, burning takes a one-time purchase. Restoring always works.</p><p class="store">Coming soon to the Mac App Store, for macOS 26 or later.</p></div>
+    <div class="facts"><p>Your files stay on your Mac. Pyre has no permission to use the network, so it can’t send them anywhere.</p><p>No account, no ads and no tracking. That goes for this page too.</p></div>
+    <button class="back lit" type="button">Bring the page back</button>
+  </section>
+</main>
+<footer class="foot"><span>Made by Gemshi</span><nav aria-label="More"><a href="help.html">Help</a><a href="privacy.html">Privacy Policy</a><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a><a href="https://gemshi.com/">More Apps</a><a href="mailto:gemshi@me.com">Contact</a></nav></footer>
+<button class="key" id="key" type="button">Hold to burn the page</button>
+<canvas id="fire" aria-hidden="true"></canvas><div class="veil" aria-hidden="true"></div>
+<script type="module" src="page.js"></script>
+</body></html>

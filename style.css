@@ -1,0 +1,84 @@
+/* Pyre's website. A plain printed sheet, set like a notice, until someone burns it. */
+/* Only fetched where Avenir Next Condensed isn’t installed: not on Macs and iPhones. */
+@font-face { font-family: "Barlow Condensed"; src: url(fonts/BarlowCondensed-ExtraBold.ttf) format("truetype"); font-weight: 800; font-display: swap; }
+:root { --paper: #eceeee; --ink: #15181b; --soft: #474d52; --edge: clamp(20px, 4vw, 56px); --notice: "Avenir Next Condensed", "Barlow Condensed", "Arial Narrow", sans-serif; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--paper); }
+body { margin: 0; color: var(--ink); font: 400 19px/1.5 -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+h1, h2, h3, p, ul, ol { margin: 0; }
+a { color: inherit; text-underline-offset: 4px; }
+button { font: inherit; color: inherit; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid #b3420a; outline-offset: 4px; border-radius: 6px; }
+
+.top, .foot { display: flex; align-items: center; justify-content: space-between; gap: 16px 28px; flex-wrap: wrap; padding: 22px var(--edge); font-size: 15px; }
+.top a, .foot a { text-decoration: none; } .top a:hover, .foot a:hover, [aria-current] { text-decoration: underline; }
+.top nav, .foot nav { display: flex; flex-wrap: wrap; gap: 10px 26px; }
+.top a, .foot a { padding: 6px 0; }
+.mark { display: inline-flex; align-items: center; gap: 10px; font-weight: 650; font-size: 17px; } .mark img { width: 34px; height: 34px; border-radius: 8px; }
+h1, h2 { font-family: var(--notice); font-weight: 800; letter-spacing: -.022em; line-height: .87; text-wrap: balance; }
+
+/* Home */
+.home .top { position: absolute; inset: 0 0 auto; z-index: 3; }
+.home main { position: relative; z-index: 1; }
+.hero { min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: clamp(84px, 12vh, 130px) var(--edge) clamp(24px, 4vh, 48px); }
+h1 { font-size: min(18.4vw, 27vh); margin-left: -.03em; } h1 span { display: block; }
+.lead { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 32px; }
+.lead p { font-size: clamp(18px, 1.6vw, 24px); line-height: 1.4; max-width: 36ch; font-weight: 500; }
+.lead .ask { font-weight: 700; } .lead .ask, .lead .try { opacity: 0; } .ready .lead .ask, .ready .lead .try { opacity: 1; transition: opacity .5s; }
+.home h2 { font-size: clamp(54px, 10vw, 168px); margin-left: -.02em; }
+.part { padding: clamp(80px, 15vh, 170px) var(--edge); }
+.part > p, .words p { max-width: 44ch; font-size: clamp(18px, 1.5vw, 22px); margin-top: 24px; }
+.pile { min-height: 100svh; }
+.files { list-style: none; padding: 0; margin: clamp(36px, 7vh, 72px) 0 0; display: grid; grid-template-columns: repeat(4, 1fr); align-items: end; gap: 32px clamp(12px, 1.6vw, 28px); max-width: 46vw; }
+.files button { display: grid; justify-items: center; align-content: end; gap: 12px; height: 100%; padding: 0; border: 0; background: none; font-size: 14px; line-height: 1.3; color: inherit; opacity: 1; transition: opacity .25s; }
+.files img { max-height: clamp(84px, 10vw, 160px); width: auto; border-radius: 3px; rotate: var(--turn, 0deg); }
+.files li:nth-child(3n) { --turn: 2.5deg; } .files li:nth-child(3n+1) { --turn: -3deg; } .files li:nth-child(4n+2) { --turn: 1.2deg; }
+.wide { display: grid; grid-template-columns: minmax(300px, 5fr) 8fr; align-items: center; gap: clamp(32px, 5vw, 88px); }
+.wide.left { grid-template-columns: 8fr minmax(300px, 5fr); }
+.wide h2 { font-size: clamp(54px, 7.6vw, 128px); }
+.wide.right { padding-right: 0; } .wide.right .window { border-radius: 14px 0 0 14px; }
+.window { width: 100%; height: auto; border-radius: 14px; }
+.kinds { padding: 0; margin-top: 28px; list-style: none; font-weight: 600; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.55; }
+.woods { padding-inline: 0; } .woods .words { padding: 0 var(--edge) clamp(32px, 5vh, 56px); display: grid; grid-template-columns: auto minmax(260px, 40ch); justify-content: space-between; align-items: end; gap: 24px 48px; }
+.woods .window { border-radius: 0; }
+.free { min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; gap: 60px; } .free h2 { font-size: min(18.4vw, 26vh); }
+.free .back { align-self: flex-start; }
+.free p { max-width: 42ch; margin-top: 24px; } .free .store { font-weight: 700; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px 48px; } .facts p { margin: 0; max-width: 38ch; }
+.home .foot { position: relative; z-index: 1; }
+
+/* The fire lies under the words, and over them while the page burns. */
+#fire { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; z-index: 0; visibility: hidden; pointer-events: none; }
+.over #fire { visibility: visible; z-index: 10; } .burnt #fire { visibility: visible; }
+.over, .over * { -webkit-user-select: none; user-select: none; }
+.veil { position: fixed; inset: 0; z-index: 11; background: var(--paper); opacity: 0; pointer-events: none; } .veiled .veil { opacity: 1; } .calm .veil { transition: opacity .7s; }
+.lit { display: none; }
+.burnt { background: #000; --ink: #ffecd0; --soft: #e6d3bb; color: var(--ink); } .burnt .unlit { display: none; } .burnt .lit { display: block; }
+.burnt main, .burnt .top, .burnt .foot { text-shadow: 0 2px 18px rgb(0 0 0 / .75); } .appear main, .appear .top, .appear .foot { animation: appear .9s both; } @keyframes appear { from { opacity: 0; } }
+.burnt :focus-visible { outline-color: #ffc24b; }
+.burnt .files button:not(:disabled) { cursor: pointer; } .burnt .files button:not(:disabled):hover img { translate: 0 -8px; } .files img { transition: translate .2s; } .files button.gone { opacity: 0; pointer-events: none; }
+.said { min-height: 60px; margin-top: 30px; font-size: 18px; } .said button { background: none; border: 0; padding: 8px 4px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.burnt .back, .key { border: 0; border-radius: 999px; min-height: 54px; padding: 0 28px; font-size: 17px; font-weight: 650; cursor: pointer; }
+.burnt .back { background: #ffe7a3; color: #3a2405; text-shadow: none; } .burnt .back:hover { background: #fff1c6; } .hero .back { align-self: center; }
+.burnt .after { font-size: clamp(54px, 13vw, 210px); max-width: 8ch; }
+.key { position: fixed; z-index: 20; left: -9999px; bottom: 32px; background: #15181b; color: #fff; } .key:focus-visible { left: 50%; transform: translateX(-50%); border-radius: 999px; } .burnt .key, .still .key, body:not(.ready) .key { display: none; }
+@media (hover: none) { .home main { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; } }
+
+/* Help and Privacy */
+.sheet { max-width: 780px; margin: 0 auto; padding: clamp(28px, 7vh, 80px) 24px 80px; }
+.sheet h1 { font-size: clamp(60px, 13vw, 132px); margin: 0 0 .3em -.02em; }
+.sheet h2 { font-size: clamp(32px, 5vw, 44px); line-height: 1; letter-spacing: -.01em; margin: 1.7em 0 .5em; }
+.sheet h3 { font-size: 20px; line-height: 1.35; margin: 1.7em 0 .25em; }
+.sheet p, .sheet li { max-width: 62ch; } .sheet p + p { margin-top: 1em; } .sheet ol, .sheet ul { padding-left: 1.3em; margin: 1em 0; } .sheet li { margin: .5em 0; }
+.quiet { color: var(--soft); }
+
+@media (max-width: 760px) {
+  body { font-size: 18px; } h1 { font-size: min(27vw, 19vh); } h1 span { display: inline; }
+  .lead { grid-template-columns: 1fr; gap: 18px; } .home h2 { font-size: 19vw; } .free h2 { font-size: 24vw; } .burnt .after { font-size: 21vw; }
+  .wide, .wide.left, .woods .words { grid-template-columns: 1fr; } .wide.right .window { width: 170%; max-width: none; } .right { overflow: hidden; }
+  .woods .window { height: 78vw; object-fit: cover; }
+  .files { max-width: none; gap: 20px 14px; margin-top: 32px; } .files img { max-height: 84px; } .files span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (prefers-reduced-motion: reduce) { .files img { transition: none; } }
+@media print { #fire, .veil, .key { display: none; } }
